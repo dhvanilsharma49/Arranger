@@ -84,7 +84,7 @@ Layout changes are applied permanently through the system display configuration,
 | Stable identity | `CGDisplayCreateUUIDFromDisplayID` |
 | Change detection | `CGDisplayRegisterReconfigurationCallback`, debounced 0.5 s, begin-flag events ignored |
 | Snapping | Candidate placements on each side of every other display; the nearest non-overlapping, touching one wins, with edge/centre alignment |
-| Storage | Presets as JSON in `UserDefaults` (`com.example.MonitorArranger`) |
+| Storage | Presets as JSON in `UserDefaults` (`io.github.dhvanilsharma49.arranger`) |
 | UI | `NSStatusItem` + borderless `NSPanel` hosting SwiftUI; no `NSPopover`, so placement is fully controlled |
 
 ```

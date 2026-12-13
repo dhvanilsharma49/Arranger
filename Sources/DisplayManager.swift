@@ -252,6 +252,12 @@ final class DisplayManager: ObservableObject {
     }
 
     private func loadPresets() {
+        // One-time migration from the pre-1.0.1 bundle ID (com.example.MonitorArranger).
+        if UserDefaults.standard.data(forKey: presetsKey) == nil,
+           let old = UserDefaults.standard.persistentDomain(forName: "com.example.MonitorArranger"),
+           let data = old[presetsKey] as? Data {
+            UserDefaults.standard.set(data, forKey: presetsKey)
+        }
         guard let data = UserDefaults.standard.data(forKey: presetsKey),
               let decoded = try? JSONDecoder().decode([Preset].self, from: data) else { return }
         presets = decoded
