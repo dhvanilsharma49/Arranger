@@ -4,8 +4,10 @@ A tiny, native macOS menu bar app for arranging external monitors. Drag displays
 
 Pure Swift + SwiftUI. No third-party dependencies, no background polling, no Dock icon.
 
-<!-- Add a screenshot: docs/screenshot.png -->
-<!-- ![Monitor Arranger](docs/screenshot.png) -->
+<p align="center">
+  <img src="docs/panel-dark.png" width="400" alt="Monitor Arranger panel, dark mode">
+  <img src="docs/panel-light.png" width="400" alt="Monitor Arranger panel, light mode">
+</p>
 
 ## Features
 
@@ -17,6 +19,18 @@ Pure Swift + SwiftUI. No third-party dependencies, no background polling, no Doc
 - **Identify displays** — flashes each display's number and name on its own screen, matching the numbers on the canvas.
 - **Always on your main screen** — the panel opens on the main display, even when the arrangement changes while it's open.
 - **Zero background overhead** — an `LSUIElement` agent app that sleeps until macOS reports a display change (`CGDisplayRegisterReconfigurationCallback`). No timers, no polling. Idle CPU is 0% and RAM is typically well under 100 MB.
+
+## Screenshots
+
+**Mini-canvas with a selected display.** Select a display to see its resolution, place it left / above / below / right of the main display with one click, or make it the main display. Saved presets sit below, with a ✓ on the one matching your current layout and a ⚡ on presets that auto-apply.
+
+<p align="center"><img src="docs/three-displays.png" width="400" alt="Three displays on the canvas"></p>
+
+**Changing the main display.** The menu bar and Dock move to the new main display, and the panel follows it. A short confirmation appears at the bottom.
+
+<p align="center"><img src="docs/main-display.png" width="400" alt="DELL monitor set as the main display"></p>
+
+*Screenshots are generated from the real UI with sample monitors by `./scripts/screenshots.sh`.*
 
 ## Use cases
 
@@ -55,6 +69,7 @@ open build/MonitorArranger.app
 
 UNIVERSAL=1 ./build.sh          # arm64 + x86_64
 ./scripts/make-dmg.sh           # builds build/MonitorArranger-<version>.dmg
+./scripts/screenshots.sh        # regenerates docs/*.png with sample monitors
 ```
 
 ## Usage
@@ -93,6 +108,7 @@ Sources/
   DisplayManager.swift  display state, CoreGraphics calls, presets, snapping
   ContentView.swift     SwiftUI UI: canvas, rows, presets
   Identify.swift        on-screen display numbers
+  Snapshot.swift        renders docs/*.png with sample monitors
 Info.plist              LSUIElement, bundle metadata
 build.sh                swiftc build (native or universal)
 scripts/make-dmg.sh     DMG packaging

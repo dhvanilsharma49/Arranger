@@ -47,6 +47,25 @@ final class DisplayManager: ObservableObject {
     private var pendingRefresh: DispatchWorkItem?
     private let presetsKey = "presets.v1"
 
+    /// Inert instance used only by `--snapshot` to render documentation screenshots:
+    /// no display callback, no stored presets, no system calls.
+    static func preview(displays: [DisplayInfo], origins: [CGDirectDisplayID: CGPoint], mainID: CGDirectDisplayID,
+                        presets: [Preset], selected: CGDirectDisplayID?, toast: Toast?) -> DisplayManager {
+        DisplayManager(displays: displays, origins: origins, mainID: mainID,
+                       presets: presets, selected: selected, toast: toast)
+    }
+
+    private init(displays: [DisplayInfo], origins: [CGDirectDisplayID: CGPoint], mainID: CGDirectDisplayID,
+                 presets: [Preset], selected: CGDirectDisplayID?, toast: Toast?) {
+        self.displays = displays
+        self.committed = origins
+        self.draft = origins
+        self.mainID = mainID
+        self.presets = presets
+        self.selectedID = selected
+        self.toast = toast
+    }
+
     private init() {
         loadPresets()
         refresh()
